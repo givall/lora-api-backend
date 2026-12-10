@@ -15,7 +15,7 @@ app.add_middleware(
 )
 
 print("🚀 Model yükleniyor...")
-model_id = "https://huggingface.co/sirali11/esp32-stm32-asistan"
+model_id = "sirali11/esp32-stm32-asistan"
 
 tokenizer = AutoTokenizer.from_pretrained(model_id)
 model = AutoModelForCausalLM.from_pretrained(
