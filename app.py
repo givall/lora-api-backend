@@ -15,9 +15,18 @@ app.add_middleware(
 )
 
 print("🚀 Model yükleniyor...")
+
+# LoRA modeliniz
 model_id = "sirali11/esp32-stm32-asistan"
 
-tokenizer = AutoTokenizer.from_pretrained(model_id)
+# Base model (LoRA'yı hangi modele eğittiniz?)
+base_model_id = "Qwen/Qwen2.5-7B"  # ← BURAYI DEĞİŞTİRİN
+
+# Tokenizer'ı base modelden yükle
+tokenizer = AutoTokenizer.from_pretrained(base_model_id)
+print("✅ Tokenizer yüklendi!")
+
+# LoRA modelini yükle
 model = AutoModelForCausalLM.from_pretrained(
     model_id, 
     torch_dtype=torch.float32,
